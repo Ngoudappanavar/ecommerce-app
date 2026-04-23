@@ -1,0 +1,39 @@
+version: "3"
+
+services:
+
+  user-service:
+    build: ./user-service
+    ports:
+      - "3001:3001"
+    depends_on:
+      - user-db
+
+  product-service:
+    build: ./product-service
+    ports:
+      - "3002:3002"
+    depends_on:
+      - product-db
+
+  order-service:
+    build: ./order-service
+    ports:
+      - "3003:3003"
+    depends_on:
+      - order-db
+
+  user-db:
+    image: mongo
+    ports:
+      - "27017:27017"
+
+  product-db:
+    image: mongo
+    ports:
+      - "27018:27017"
+
+  order-db:
+    image: mongo
+    ports:
+      - "27019:27017"
